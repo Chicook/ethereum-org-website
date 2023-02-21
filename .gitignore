@@ -52,7 +52,6 @@ typings/
 *.tgz
 
 # dotenv environment variable files
-.env
 
 # gatsby files
 .cache/
@@ -83,7 +82,7 @@ src/gatsby-types.d.ts
 .crowdin
 
 # vscode workplace configuration
-.vscode
 
 # storybook static files
 storybook-static/
+config.bat
