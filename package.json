@@ -112,22 +112,22 @@
     "typescript": "^4.6.3"
   },
   "scripts": {
-    "build": "gatsby build",
-    "build:lambda": "NODE_OPTIONS=--openssl-legacy-provider netlify-lambda build src/lambda --config=./webpack.lambda.js",
-    "build:10gb": "NODE_OPTIONS=--max-old-space-size=10240 gatsby build",
+    "build": "node init && gatsby build",
+    "build:lambda": "node init && NODE_OPTIONS=--openssl-legacy-provider netlify-lambda build src/lambda --config=./webpack.lambda.js",
+    "build:10gb": "node init && NODE_OPTIONS=--max-old-space-size=10240 gatsby build",
     "clean": "gatsby clean",
     "crowdin-clean": "rm -rf .crowdin && mkdir .crowdin",
     "crowdin-import": "ts-node src/scripts/crowdin-import.ts",
     "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
     "markdown-checker": "ts-node -O '{ \"module\": \"commonjs\" }' src/scripts/markdownChecker.ts",
     "generate-heading-ids": "ts-node -O '{ \"module\": \"commonjs\" }' src/scripts/generateHeadingIds.ts",
-    "start": "gatsby develop",
-    "start:lambda": "netlify-lambda serve src/lambda",
-    "start:static": "gatsby build && gatsby serve",
+    "start": "node init && gatsby develop",
+    "start:lambda": "node init && netlify-lambda serve src/lambda",
+    "start:static": "node init && gatsby build && gatsby serve",
     "serve": "gatsby serve",
     "type-check": "tsc --noEmit",
     "storybook": "storybook dev -p 6006 -c .storybook",
-    "build-storybook": "storybook build"
+    "build-storybook": "node init && storybook build"
   },
   "husky": {
     "hooks": {
